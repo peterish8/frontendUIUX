@@ -1,5 +1,7 @@
 # FRONTENDLIB — AI AGENT REFERENCE INDEX
 
+> **Total Libraries: 80** (70 original + 10 added via web research)
+
 ## PURPOSE
 
 This directory (`FrontendLib`) is a local collection of 70 cloned frontend libraries.
@@ -43,6 +45,8 @@ to pull from, reference, or suggest installing — without needing to search the
 - [16. STYLING FOUNDATIONS](#16-styling-foundations)
 - [17. SHOWCASE / ANIMATED COMPONENT SETS](#17-showcase--animated-component-sets)
 - [18. UTILITY / DX TOOLS](#18-utility--dx-tools)
+- [19. STATE MANAGEMENT](#19-state-management)
+- [20. SCHEMA VALIDATION](#20-schema-validation)
 
 ---
 
@@ -214,6 +218,30 @@ framework: React (Next.js optimized)
 
 ---
 
+### FOLDER: `react-spectrum` (Adobe React Aria)
+```
+github: https://github.com/adobe/react-spectrum
+install_cmd: npm install react-aria-components
+import: import { Button, TextField, Select } from 'react-aria-components'
+type: npm package
+framework: React
+```
+**use_when:**
+- Accessibility is a TOP priority (WCAG 2.1 compliance required)
+- Need components that work perfectly with screen readers and keyboard-only navigation
+- Building apps for government, healthcare, or enterprise requiring ADA compliance
+- Need internationalization (30+ languages, RTL, date/number formatting)
+
+**do_not_use_when:**
+- Need pre-styled components out of the box (these are completely unstyled)
+- Speed of initial setup is critical
+
+**key_exports:** Button, TextField, Select, ComboBox, DatePicker, DateRangePicker, Dialog, Menu, ListBox, Table, Tabs, NumberField, SearchField, Slider, Switch, Checkbox, RadioGroup, ToggleButton
+
+**notes:** React Aria Components is the high-level API. React Aria hooks (lower level) are also available for maximum customization.
+
+---
+
 ### FOLDER: `themes` (Radix Themes)
 ```
 github: https://github.com/radix-ui/themes
@@ -329,6 +357,44 @@ framework: React
 - Prefer data-driven animation over CSS keyframes
 
 **key_exports:** useSpring, useSprings, useTrail, useTransition, useChain, animated (component factory)
+
+---
+
+### FOLDER: `animxyz`
+```
+github: https://github.com/ingram-projects/animxyz
+install_cmd: npm install @animxyz/core
+            // React: npm install @animxyz/react
+import: import '@animxyz/core'
+       // React: import { XyzTransition } from '@animxyz/react'
+type: npm package
+framework: React, Vue, vanilla HTML/CSS
+```
+**use_when:**
+- Need composable CSS variable-based animations with zero JS overhead
+- Declarative animation via HTML attributes: `xyz="fade up duration-10"`
+- Want staggered list animations without writing keyframes
+- Framework-agnostic CSS-first approach
+
+**key_exports:** XyzTransition (React), XyzTransitionGroup, xyz attribute (HTML), CSS variables (--xyz-*)
+
+**key_utilities (xyz attribute values):** fade, up, down, left, right, flip-up, flip-left, rotate-right, small, big, ease-in, ease-out, duration-1 thru duration-10, delay-1 thru delay-10, stagger, iterate-infinite
+
+---
+
+### FOLDER: `motion-primitives`
+```
+github: https://github.com/ibelick/motion-primitives
+website: https://motion-primitives.com
+type: copy-paste animated components
+framework: React + Framer Motion (motion library)
+```
+**use_when:**
+- Need lower-level, composable animation primitives built on Framer Motion
+- Want more flexible/customizable building blocks than Magic UI or Aceternity
+- Text animations, transition effects, cursor effects, in-view animations
+
+**key_components:** InView, AnimatedGroup, TextEffect, AnimatedNumber, Cursor, Dock, Disclosure, BlurFade, TransitionPanel, Accordion, SpinnerAnimation, ProgressBar, AnimatedBackground
 
 ---
 
@@ -985,6 +1051,40 @@ framework: React
 
 ---
 
+### FOLDER: `vaul`
+```
+github: https://github.com/emilkowalski/vaul
+install_cmd: npm install vaul
+import: import { Drawer } from 'vaul'
+type: npm package
+framework: React
+```
+**use_when:**
+- Need a bottom sheet / drawer component for mobile-friendly UX
+- Used by shadcn/ui Drawer component internally
+- Swipe-to-dismiss, snap points, nested drawers
+
+**key_exports:** Drawer.Root, Drawer.Trigger, Drawer.Portal, Drawer.Overlay, Drawer.Content, Drawer.Title, Drawer.Description, Drawer.Close
+
+---
+
+### FOLDER: `input-otp`
+```
+github: https://github.com/guilhermerodz/input-otp
+install_cmd: npm install input-otp
+import: import { OTPInput, SlotProps } from 'input-otp'
+type: npm package
+framework: React
+```
+**use_when:**
+- Need OTP/PIN/verification code input fields
+- Used by shadcn/ui InputOTP component
+- Handles paste, keyboard navigation, accessibility for digit inputs
+
+**key_exports:** OTPInput (main component), OTPInputContext, REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS
+
+---
+
 ### FOLDER: `react-day-picker`
 ```
 github: https://github.com/gpbl/react-day-picker
@@ -1249,6 +1349,38 @@ framework: React + Tailwind CSS + Framer Motion
 
 ---
 
+### FOLDER: `animata`
+```
+github: https://github.com/codse/animata
+website: https://animata.design
+type: copy-paste animated components
+framework: React + Tailwind CSS + Framer Motion
+```
+**use_when:**
+- Need hand-crafted, unique animation snippets not found in Magic UI or Aceternity
+- Bento grid layouts, fancy border effects, loader animations, card effects
+- More experimental/creative than Magic UI
+
+**key_components:** Bento grid, AnimatedBorder, GradientCard, LetterSwap, StackedCards, WaterDropEffect, TextCycle, FlipWords, Particles, AnimatedList, ShimmerButton, GlowBorder
+
+---
+
+### FOLDER: `eldoraui`
+```
+github: https://github.com/karthikmudunuri/eldoraui
+website: https://eldoraui.site
+type: copy-paste animated components
+framework: React + Tailwind CSS + Framer Motion
+```
+**use_when:**
+- Need additional animated components beyond Magic UI and Aceternity UI
+- Hero sections, feature grids, pricing tables with animations
+- Newer library with fresh component designs
+
+**key_components:** HeroSection, FeatureGrid, PricingTable, AnimatedCard, GlowButton, GradientText, FloatingNav, BackgroundGradient, SpotlightCard
+
+---
+
 ### FOLDER: `syntax-ui` (local clone)
 ```
 github: https://github.com/syntax-ui/syntax-ui
@@ -1270,6 +1402,95 @@ framework: React + Tailwind CSS + Framer Motion
 ```
 **use_when:**
 - Unique, expressive animated UI components with distinct style
+
+---
+
+## 19. STATE MANAGEMENT
+
+Use these to manage global/shared state across React components without prop drilling.
+
+---
+
+### FOLDER: `zustand`
+```
+github: https://github.com/pmndrs/zustand
+install_cmd: npm install zustand
+import: import { create } from 'zustand'
+type: npm package
+framework: React (also works with Vanilla JS)
+```
+**use_when:**
+- Any React app needing shared global state
+- Lightweight alternative to Redux (no boilerplate)
+- State that multiple components need to read/write
+- Preferred state solution for React Three Fiber apps
+
+**do_not_use_when:**
+- Server state (API fetching/caching) — use TanStack Query instead
+- Form state — use react-hook-form instead
+
+**key_exports:** create(), useStore(), subscribeWithSelector (middleware), persist (middleware for localStorage), devtools (middleware)
+
+**pattern:**
+```js
+const useStore = create((set) => ({
+  count: 0,
+  increment: () => set((state) => ({ count: state.count + 1 }))
+}))
+```
+
+---
+
+### FOLDER: `valtio`
+```
+github: https://github.com/pmndrs/valtio
+install_cmd: npm install valtio
+import: import { proxy, useSnapshot } from 'valtio'
+type: npm package
+framework: React (also vanilla JS)
+```
+**use_when:**
+- Want mutable proxy-based state (feels like plain JS objects)
+- State that needs to integrate with Three.js/WebGL (mutable refs work better)
+- Simpler mental model than Zustand for some use cases
+
+**key_exports:** proxy(), useSnapshot(), subscribe(), snapshot(), derive()
+
+**pattern:**
+```js
+const state = proxy({ count: 0 })
+// In component:
+const snap = useSnapshot(state)
+state.count++ // mutate directly
+```
+
+---
+
+## 20. SCHEMA VALIDATION
+
+---
+
+### FOLDER: `zod`
+```
+github: https://github.com/colinhacks/zod
+install_cmd: npm install zod
+import: import { z } from 'zod'
+type: npm package
+framework: Framework-agnostic (TypeScript/JavaScript)
+```
+**use_when:**
+- Validating form inputs (pairs with react-hook-form via @hookform/resolvers)
+- Validating API response shapes at runtime
+- Defining TypeScript types from schemas (type inference)
+- Environment variable validation
+
+**key_exports:** z.string(), z.number(), z.boolean(), z.object(), z.array(), z.union(), z.enum(), z.optional(), z.nullable(), z.infer<typeof Schema>, safeParse(), parse()
+
+**pattern with react-hook-form:**
+```js
+const schema = z.object({ email: z.string().email(), age: z.number().min(18) })
+const { register } = useForm({ resolver: zodResolver(schema) })
+```
 
 ---
 
@@ -1330,6 +1551,28 @@ TASK: "I need charts"
   → React, standard charts → USE: recharts
   → Any framework, canvas → USE: Chart.js
   → Custom/complex visualization → USE: d3
+
+TASK: "I need state management"
+  → React, simple global state → USE: zustand
+  → React + Three.js / mutable style → USE: valtio
+
+TASK: "I need schema validation"
+  → Any project → USE: zod (especially with react-hook-form)
+
+TASK: "I need a bottom sheet / drawer"
+  → React → USE: vaul
+
+TASK: "I need OTP / PIN input"
+  → React → USE: input-otp
+
+TASK: "I need accessibility-first components"
+  → React, max a11y → USE: react-spectrum (react-aria-components)
+
+TASK: "I need CSS-only animations without JS"
+  → Utility class based → USE: animxyz OR animate.css
+
+TASK: "I need wow-factor animated components"
+  → USE: magicui OR aceternity-ui OR animata OR eldoraui (check each for specific component availability)
 
 TASK: "I need forms"
   → React → USE: react-hook-form (+ zod for validation)
@@ -1396,7 +1639,16 @@ TASK: "I need tooltip/popover positioning"
 | swiper | ✅ | ✅ | ✅ | ✅ |
 | lenis | ✅ | ✅ | ✅ | ✅ |
 | GSAP | ✅ | ✅ | ✅ | ✅ |
+| zustand | ✅ | ❌ | ✅ | ✅ |
+| valtio | ✅ | ❌ | ✅ | ✅ |
+| zod | ✅ | ✅ | ✅ | ✅ |
+| animxyz | ✅ | ✅ | ✅ | ✅ |
+| react-spectrum | ✅ | ❌ | ❌ | ✅ |
+| vaul | ✅ | ❌ | ❌ | ✅ |
+| input-otp | ✅ | ❌ | ❌ | ✅ |
 
 ---
 
-*This file is maintained for AI agent consumption. All libraries are locally cloned with --depth=1 (latest snapshot, no full git history). To use any library, navigate to its folder for source reference, or install via the provided `install_cmd`.*
+*This file is maintained for AI agent consumption. Last updated: added 10 libraries (animata, animxyz, react-spectrum, vaul, input-otp, eldoraui, motion-primitives, zod, zustand, valtio) via web research.*
+
+* All libraries are locally cloned with --depth=1 (latest snapshot, no full git history). To use any library, navigate to its folder for source reference, or install via the provided `install_cmd`.*

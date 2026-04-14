@@ -1,0 +1,45 @@
+---
+title: Animated Beam
+description: Animated beam background section where the meteor beam of lights move through the line.
+author: harimanok_
+---
+
+<ComponentPreview name="background-animated-beam--primary" />
+
+## Installation
+
+<Steps>
+
+<Step>Add to your CSS</Step>
+
+```css
+@keyframes meteor {
+  0% { transform: translateY(-20%) translateX(-50%); }
+  100% { transform: translateY(300%) translateX(-50%); }
+}
+@theme {
+  --animate-meteor: meteor var(--duration) var(--delay) ease-in-out infinite;
+}
+```
+
+<Step>Run the following command</Step>
+
+It will create a new file `animated-beam.tsx` inside the `components/animata/background` directory.
+
+```bash
+mkdir -p components/animata/background && touch components/animata/background/animated-beam.tsx
+```
+
+<Step>Paste the code</Step>{" "}
+
+Open the newly created file and paste the following code:
+
+```jsx file=<rootDir>/animata/background/animated-beam.tsx
+
+```
+
+</Steps>
+
+## Credits
+
+Built by [hari](https://github.com/hari)

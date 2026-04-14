@@ -1,0 +1,5 @@
+{
+  "types": "../dist/types/style/index.d.ts",
+  "module": "./dist/module.mjs",
+  "main": "./dist/main.cjs"
+}
